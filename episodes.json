@@ -1,0 +1,34 @@
+{
+  "show": {
+    "title": "Rish Reads Reddit",
+    "description": "The newest spinoff to Smosh Reads Reddit Stories. Happy 2 year anniversary Anushka!",
+    "author": "By Rishabh for Anushka ❤️",
+    "cover": "cover.jpg"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Intro",
+      "description": "A little about this fun project I cooked up for you",
+      "date": "2026-11-24",
+      "duration": 32,
+      "file": "episodes/ep01-intro.mp3"
+    },
+    {
+      "number": 2,
+      "title": "r/AITA",
+      "description": "Reading stories from r/AITA ⚖️",
+      "date": "2026-11-25",
+      "duration": 850,
+      "file": "episodes/ep02-aita.mp3"
+    },
+    {
+      "number": 3,
+      "title": "r/TIFU",
+      "description": "Reading stories from r/TIFU 🤦",
+      "date": "2026-11-29",
+      "duration": 863,
+      "file": "episodes/ep03-tifu.mp3"
+    }
+  ]
+}
