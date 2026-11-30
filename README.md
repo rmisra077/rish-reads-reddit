@@ -15,17 +15,17 @@ podcast-site/
 
 ## Add an episode
 
-1. Export the MP3 and copy it into `episodes/`. Use a lowercase, hyphenated name with no spaces, e.g. `ep04-my-new-story.mp3`.
+1. Export the MP3 and copy it into `episodes/`. Use a lowercase, hyphenated name with no spaces, e.g. `ep03-my-new-story.mp3`.
 2. Add an entry to the `episodes` array in `episodes.json`:
 
    ```json
    {
-     "number": 4,
+     "number": 3,
      "title": "My New Story",
      "description": "One or two sentences about the episode.",
      "date": "2026-12-06",
      "duration": 912,
-     "file": "episodes/ep04-my-new-story.mp3"
+     "file": "episodes/ep03-my-new-story.mp3"
    }
    ```
 
@@ -52,7 +52,7 @@ This repo is published with GitHub Pages from the `main` branch, root folder. To
 
 ```
 git add .
-git commit -m "Add episode 4"
+git commit -m "Add episode 3"
 git push
 ```
 

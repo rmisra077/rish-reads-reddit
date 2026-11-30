@@ -456,6 +456,8 @@
         const k = lum > 90 ? 90 / lum : 1;
         [r, g, b] = [r, g, b].map((v) => Math.round(v * k));
         document.documentElement.style.setProperty('--hero', `rgb(${r}, ${g}, ${b})`);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', `rgb(${r}, ${g}, ${b})`); // tints the phone's address bar
       } catch (err) {
         // Canvas can be tainted when opened from file:// — keep the default green gradient.
       }

@@ -7,28 +7,28 @@
   },
   "episodes": [
     {
-      "number": 1,
+      "number": 0,
       "title": "Intro",
       "description": "A little about this fun project I cooked up for you",
       "date": "2026-11-24",
       "duration": 32,
-      "file": "episodes/ep01-intro.mp3"
+      "file": "episodes/ep00-intro.mp3"
     },
     {
-      "number": 2,
+      "number": 1,
       "title": "r/AITA",
       "description": "Reading stories from r/AITA ⚖️",
       "date": "2026-11-25",
       "duration": 850,
-      "file": "episodes/ep02-aita.mp3"
+      "file": "episodes/ep01-aita.mp3"
     },
     {
-      "number": 3,
+      "number": 2,
       "title": "r/TIFU",
       "description": "Reading stories from r/TIFU 🤦",
       "date": "2026-11-29",
       "duration": 863,
-      "file": "episodes/ep03-tifu.mp3"
+      "file": "episodes/ep02-tifu.mp3"
     }
   ]
 }

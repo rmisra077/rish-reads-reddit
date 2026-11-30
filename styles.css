@@ -14,7 +14,17 @@
 
 * { box-sizing: border-box; }
 
-html { color-scheme: dark; }
+html {
+  color-scheme: dark;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* no grey tap flash or double-tap-zoom delay on touchscreens */
+.episode,
+button,
+a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
 body {
   margin: 0;
@@ -114,7 +124,6 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 8px 18px rgba(0, 0, 0, .3);
   transition: transform .1s ease, background .15s ease;
 }
-.big-play:hover { transform: scale(1.05); background: var(--green-hi); }
 .big-play:active { transform: scale(.97); }
 .big-play svg { width: 24px; height: 24px; fill: currentColor; }
 
@@ -160,9 +169,8 @@ button { font: inherit; color: inherit; }
   transition: background .12s ease;
   outline: none;
 }
-.episode:hover,
-.episode:focus-visible { background: var(--hover); }
-.episode:focus-visible { box-shadow: 0 0 0 2px var(--text) inset; }
+.episode:focus-visible { background: var(--hover); box-shadow: 0 0 0 2px var(--text) inset; }
+.episode:active { background: var(--hover); }
 
 .episode__num {
   position: relative;
@@ -180,21 +188,31 @@ button { font: inherit; color: inherit; }
 .episode__num .row-pause,
 .episode__num .eq { display: none; }
 
-/* hover: number becomes a play (or pause, if this one is playing) icon */
-.episode:hover .num-text,
-.episode:focus-visible .num-text { display: none; }
-.episode:hover .row-play,
-.episode:focus-visible .row-play { display: block; }
-
 .episode.is-current .num-text { color: var(--green); }
 .episode.is-current.is-playing .num-text { display: none; }
 .episode.is-current.is-playing .eq { display: flex; }
-.episode.is-current.is-playing:hover .eq,
-.episode.is-current.is-playing:focus-visible .eq { display: none; }
-.episode.is-current.is-playing:hover .row-play,
+
+/* keyboard focus: number becomes a play (or pause, if this one is playing) icon */
+.episode:focus-visible .num-text { display: none; }
+.episode:focus-visible .row-play { display: block; }
+.episode.is-current.is-playing:focus-visible .eq,
 .episode.is-current.is-playing:focus-visible .row-play { display: none; }
-.episode.is-current.is-playing:hover .row-pause,
 .episode.is-current.is-playing:focus-visible .row-pause { display: block; }
+
+/* Hover effects only on devices with a real pointer. On touchscreens a tap
+   leaves :hover stuck on, which left rows highlighted while scrolling. */
+@media (hover: hover) {
+  .episode:hover { background: var(--hover); }
+  .episode:hover .num-text { display: none; }
+  .episode:hover .row-play { display: block; }
+  .episode.is-current.is-playing:hover .eq,
+  .episode.is-current.is-playing:hover .row-play { display: none; }
+  .episode.is-current.is-playing:hover .row-pause { display: block; }
+  .episode:hover .episode__dl { opacity: 1; }
+  .big-play:hover { transform: scale(1.05); background: var(--green-hi); }
+  .ctrl--play:hover { transform: scale(1.06); }
+  .ctrl--skip:hover { color: var(--text); transform: scale(1.06); }
+}
 
 /* equalizer */
 .eq {
@@ -274,7 +292,6 @@ button { font: inherit; color: inherit; }
   opacity: 0;
   transition: opacity .12s ease, color .12s ease, transform .1s ease;
 }
-.episode:hover .episode__dl,
 .episode:focus-within .episode__dl,
 .episode__dl:focus-visible { opacity: 1; }
 .episode__dl:hover { color: var(--text); transform: scale(1.06); }
@@ -376,7 +393,6 @@ button { font: inherit; color: inherit; }
   color: var(--muted);
   transition: color .1s ease, transform .1s ease;
 }
-.ctrl--skip:hover { color: var(--text); transform: scale(1.06); }
 .ctrl--skip svg { width: 24px; height: 24px; fill: currentColor; }
 .ctrl--play {
   width: 32px;
@@ -386,7 +402,6 @@ button { font: inherit; color: inherit; }
   color: #000;
   transition: transform .1s ease;
 }
-.ctrl--play:hover { transform: scale(1.06); }
 .ctrl--play svg { width: 16px; height: 16px; fill: currentColor; }
 .ctrl--vol {
   width: 32px;
